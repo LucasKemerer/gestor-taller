@@ -23,26 +23,29 @@ import { CustomerCard } from "@/components/customer-card";
 
 import { toast } from "sonner";
 import { ClienteFormDialog } from "@/components/customer-form-dialog";
-import type { ClienteResumen, ClienteCreado, ListadoClientesResponse } from "@/types/customer";
+import type {  ClienteCreado, ListadoClientesResponse } from "@/types/customer";
 import { listarClientes } from "@/lib/api/clientes";
 import { useDebounce } from "@/hooks/use-debounce";
 import { EmptyState } from "@/components/empty-state";
+import { useRouter } from "next/navigation";
+
+
 
 export default function CustomersPage() {
-
-// BUSCADOR //////////////////
-const [search, setSearch] = useState("");
-const debouncedSearch = useDebounce(search.trim(), 300);
-
-// FILTROS //////////////////
-
+  
+  // BUSCADOR //////////////////
+  const [search, setSearch] = useState("");
+  const debouncedSearch = useDebounce(search.trim(), 300);
+  
+  // FILTROS //////////////////
+  
 const [activeFilter, setActiveFilter] = useState("todos");
 const [refreshKey, setRefreshKey] = useState(0);
 
 
 type Resultado =
-  | { key: string; status: "ok"; data: ListadoClientesResponse }
-  | { key: string; status: "error" };
+| { key: string; status: "ok"; data: ListadoClientesResponse }
+| { key: string; status: "error" };
 
 const [resultado, setResultado] = useState<Resultado | null>(null);
 
@@ -64,16 +67,16 @@ useEffect(() => {
     .catch(() => {
       if (!ignore) setResultado({ key: requestKey, status: "error" });
     });
+    
 
-
-  return () => {
-    ignore = true;
+    return () => {
+      ignore = true;
   };
 }, [activeFilter, debouncedSearch, refreshKey, requestKey]);
 
-  // valores para los filtros
-  const configFilters: FilterOption[] = [
-    {
+// valores para los filtros
+const configFilters: FilterOption[] = [
+  {
       value: "todos",
       label: "Todos",
       count: conteos?.todos ?? 0, // a futuro este numero deberia venir del fetch anterior
@@ -99,16 +102,18 @@ useEffect(() => {
     },
   ];
   // FIN DE LOS FILTROS //////////////////////////////////
-
+  
   function handleRetry() {
-  setRefreshKey((k) => k + 1);
+    setRefreshKey((k) => k + 1);
 }
 
-  // DIALOG ALTA CLIENTE
-  const [dialogOpen, setDialogOpen] = useState(false);
+const router = useRouter()
 
-  function handleCreated(cliente: ClienteCreado) {
-    console.log("Cliente creado:", cliente);
+// DIALOG ALTA CLIENTE
+const [dialogOpen, setDialogOpen] = useState(false);
+
+function handleCreated(cliente: ClienteCreado) {
+  console.log("Cliente creado:", cliente);
     toast.success(`${cliente.nombre} ${cliente.apellido} guardado`);
     setRefreshKey((k) => k + 1); // vuelve a correr el efecto de arriba
 }
@@ -222,7 +227,7 @@ function getEmptyContent() {
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
           {clientes.map((cliente) => (
-            <CustomerCard key={cliente.id} cliente={cliente} />
+            <CustomerCard key={cliente.id} cliente={cliente} onVerFicha={(id) => router.push(`/customers/${id}`)}/>
           ))}
         </div>
       )}

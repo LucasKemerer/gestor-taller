@@ -1,0 +1,17 @@
+{
+  "id": 1,
+  "nombre": "Carlos",
+  "apellido": "Méndez",
+  "telefono": "+5493434820993",
+  "telegramVinculado": true,
+  "activo": true,
+  "vehiculos": [
+    { "id": 10, "patente": "AB 342 CD", "marca": "Toyota", "modelo": "Hilux SRV", "tipoVehiculo": "camioneta" },
+    { "id": 11, "patente": "AA 118 KL", "marca": "Ford", "modelo": "Fiesta", "tipoVehiculo": "auto" }
+  ],
+  "ordenes": [
+    { "id": 1084, "fechaIngreso": "2026-11-09T08:10:00.000Z", "fechaEgreso": null, "vehiculoPatente": "AB 342 CD", "estadoLabel": "Pintura", "descripcion": "Reparación de guardabarros, Pintura de lateral completo" },
+    { "id": 962, "fechaIngreso": "2026-06-02T08:00:00.000Z", "fechaEgreso": "2026-06-04T17:30:00.000Z", "vehiculoPatente": "AA 118 KL", "estadoLabel": "Entregado", "descripcion": "Pulido completo" }
+  ],
+  "turnosProximos": []
+}

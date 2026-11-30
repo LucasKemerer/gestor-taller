@@ -18,9 +18,6 @@ export interface ClienteCreado {
 }
 // Error esperado: 409 si ya hay un Cliente activo con ese teléfono
 
-
-
-
 // El backend arma resumenActividad; el frontend nunca hace esos joins.
 
 export interface ClienteResumen {
@@ -75,3 +72,49 @@ export interface ListadoClientesResponse {
     turno: number;
   };
 }
+
+
+// GET /clientes/:id
+export interface ClienteDetalle {
+  id: number; // Cliente.id
+  nombre: string; // Cliente.nombre
+  apellido: string; // Cliente.apellido
+  telefono: string; // Cliente.telefono
+  telegramVinculado: boolean; // Cliente.telegram_chat_id !== null
+  activo: boolean; // Cliente.activo
+
+  // DISTINCT Vehiculo de las OrdenTrabajo WHERE cliente_id = :id
+  // (el vehículo no tiene dueño: se llega a él por las OT)
+  vehiculos: {
+    id: number; // Vehiculo.id
+    patente: string; // Vehiculo.patente
+    marca: string; // Vehiculo.marca
+    modelo: string; // Vehiculo.modelo
+    tipoVehiculo: string; // Vehiculo.tipo_vehiculo
+  }[];
+
+  // OrdenTrabajo WHERE cliente_id = :id, la más reciente primero
+  ordenes: {
+    id: number; // OrdenTrabajo.id
+    fechaIngreso: string; // OrdenTrabajo.fecha_ingreso (ISO 8601)
+    fechaEgreso: string | null; // OrdenTrabajo.fecha_egreso
+    vehiculoPatente: string; // Vehiculo.patente
+    estadoLabel: string; // TipoEstado.nombre del HistorialEstadoOT vigente (fecha_fin IS NULL)
+    descripcion: string; // Servicio.nombre de DetalleServicioOT, concatenados
+  }[];
+
+  // Turno WHERE cliente_id = :id, que no originó OT y con inicio_programado futuro
+  turnosProximos: {
+    id: number; // Turno.id
+    inicioProgramado: string; // Turno.inicio_programado
+    estado: string; // Turno.estado
+    descripcion: string; // Servicio.nombre de DetalleServicioTurno, por `orden`
+  }[];
+}
+
+// PATCH /clientes/:id: body (misma forma que el alta; telegram_chat_id lo toca solo el bot)
+export type ClienteUpdateInput = ClienteCreateInput;
+// Respuesta: 204. Errores: 404 si no existe, 409 si el teléfono ya lo usa otro cliente.
+
+// DELETE /clientes/:id → Cliente.activo = false (baja lógica, informe 4.2.5). Respuesta: 204.
+// Errores: 404; 409 si tiene OT abierta o turno pendiente (REGLA A DEFINIR POR VOS).

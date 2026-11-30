@@ -5,7 +5,12 @@ import type {
   ClienteCreado,
   ClienteResumen,
   ListadoClientesResponse,
+  ClienteDetalle,
+  ClienteUpdateInput,
 } from "@/types/customer";
+import detail from "@/mocks/customer-detail.json";
+import { ApiError } from "./api-error";
+
 
 // Solo para probar la pantalla de error. TRUE LO GENERA
 export const SIMULAR_ERROR = false;
@@ -94,7 +99,7 @@ if (SIMULAR_ERROR) throw new Error("fallo simulado");
 // POST /clientes
 export async function crearCliente(input: ClienteCreateInput): Promise<ClienteCreado> {
   await delay(600);
-
+  if (telefonoEnUso(input.telefono)) throw new ApiError(409, "Teléfono duplicado");
   // El id va al final del spread para que pise al del mock; si no, todos los
   // clientes creados tendrían el id 149 y React se quejaría de keys repetidas.
   const creado: ClienteCreado = { ...(created as ClienteCreado), ...input, id: nextId++ };
@@ -120,4 +125,59 @@ export async function crearCliente(input: ClienteCreateInput): Promise<ClienteCr
   });
 
   return creado;
+}
+
+
+// A PARTIR DE ACA ES POR LA FICHA
+
+const digitos = (s: string) => s.replace(/\D/g, "");
+
+// El backend real normaliza el teléfono (ver la nota del paso del schema); acá
+// se comparan solo los dígitos, lo mínimo para poder probar el 409.
+const telefonoEnUso = (telefono: string, exceptoId?: number) =>
+  clientesMock.some(
+    (c) => c.id !== exceptoId && digitos(c.telefono) === digitos(telefono),
+  );
+
+// GET /clientes/:id
+export async function obtenerCliente(id: number): Promise<ClienteDetalle> {
+  await delay(400);
+  const c = clientesMock.find((x) => x.id === id);
+  if (!c) throw new ApiError(404, "Cliente no encontrado");
+
+  const extra = id === (detail as ClienteDetalle).id ? (detail as ClienteDetalle) : null;
+  return {
+    id: c.id,
+    nombre: c.nombre,
+    apellido: c.apellido,
+    telefono: c.telefono,
+    telegramVinculado: c.telegramVinculado,
+    activo: true,
+    vehiculos: extra?.vehiculos ?? [],
+    ordenes: extra?.ordenes ?? [],
+    turnosProximos: extra?.turnosProximos ?? [],
+  };
+}
+
+// PATCH /clientes/:id
+export async function modificarCliente(id: number, input: ClienteUpdateInput): Promise<void> {
+  await delay(500);
+  const c = clientesMock.find((x) => x.id === id);
+  if (!c) throw new ApiError(404, "Cliente no encontrado");
+  if (telefonoEnUso(input.telefono, id)) throw new ApiError(409, "Teléfono duplicado");
+
+  c.nombre = input.nombre;
+  c.apellido = input.apellido;
+  c.telefono = input.telefono;
+}
+
+// DELETE /clientes/:id (baja lógica: el cliente deja de aparecer en el listado)
+export async function darDeBajaCliente(id: number): Promise<void> {
+  await delay(500);
+  const i = clientesMock.findIndex((x) => x.id === id);
+  if (i === -1) throw new ApiError(404, "Cliente no encontrado");
+
+  // TODO (tu regla): si tiene una OT abierta o un turno pendiente, ¿se permite?
+  //   si no: throw new ApiError(409, "...")
+  clientesMock.splice(i, 1);
 }

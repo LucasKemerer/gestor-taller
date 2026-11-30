@@ -3,40 +3,49 @@
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { IdCard, Save, X, Phone } from "lucide-react";
-
+import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import {
   Form, FormField, FormItem, FormLabel, FormControl, FormMessage,
 } from "@/components/ui/form";
 import { clienteSchema, type ClienteFormValues } from "@/lib/schemas/cliente";
-import { crearCliente } from "@/lib/api/clientes";
-import type { ClienteCreado } from "@/types/customer";
+import { ApiError } from "@/lib/api/api-error";
 
 interface ClienteFormProps {
-  onSuccess: (cliente: ClienteCreado) => void;
+  defaultValues?: ClienteFormValues; // si viene, es edición; si no, arranca vacío
+  submitLabel?: string;
+  onSave: (values: ClienteFormValues) => Promise<void>;
   onCancel: () => void;
 }
 
-export function ClienteForm({ onSuccess, onCancel }: ClienteFormProps) {
+export function ClienteForm({
+  defaultValues,
+  submitLabel = "Guardar cliente",
+  onSave,
+  onCancel,
+}: ClienteFormProps) {
   const form = useForm<ClienteFormValues>({
     resolver: zodResolver(clienteSchema),
-    defaultValues: { nombre: "", apellido: "", telefono: "" },
+    defaultValues: defaultValues ?? { nombre: "", apellido: "", telefono: "" } ,
   });
 
-  async function onSubmit(values: ClienteFormValues) {
+  async function handleSubmit(values: ClienteFormValues) {
     try {
-      const creado = await crearCliente(values);
-      onSuccess(creado);
+      await onSave(values);
     } catch (error) {
-      // TODO: si es el 409 (teléfono duplicado) → form.setError("telefono", { message: "..." })
-      //       si es otro error → mostralo de alguna forma (¿toast?)
+      if (error instanceof ApiError && error.status === 409) {
+        form.setError("telefono", { message: "Ya existe un cliente con ese teléfono" });
+      } else {
+        toast.error("No se pudo guardar. Intentá de nuevo.");
+      }
     }
   }
 
+
   return (
     <Form {...form}>
-      <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
+      <form onSubmit={form.handleSubmit(handleSubmit)} className="space-y-4">
         <FormField
           control={form.control}
           name="nombre"
@@ -88,16 +97,13 @@ export function ClienteForm({ onSuccess, onCancel }: ClienteFormProps) {
           )}
         />
 
-        {/* TODO: apellido y telefono: mismo molde. Para el teléfono, pensá qué
-            atributo de <input> le dice al celular que muestre el teclado numérico. */}
-
         <div className="flex flex-col gap-2">
           <Button
             type="submit"
             disabled={form.formState.isSubmitting}
             className="w-full p-6 bg-primary hover:bg-primary-strong"
           >
-            <Save /> Guardar cliente
+            <Save /> {submitLabel}
           </Button>
           <Button type="button" variant="outline" className="w-full p-6" onClick={onCancel}>
             <X /> Cancelar

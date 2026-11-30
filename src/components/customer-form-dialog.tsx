@@ -3,6 +3,7 @@
 import { ResponsiveDialog } from "@/components/responsive-dialog";
 import { ClienteForm } from "./customer-form"; // ajustá el import al nombre real de tu archivo
 import type { ClienteCreado } from "@/types/customer";
+import { crearCliente } from "@/lib/api/clientes";
 
 interface ClienteFormDialogProps {
   open: boolean;
@@ -19,8 +20,9 @@ export function ClienteFormDialog({ open, onOpenChange, onCreated }: ClienteForm
       description="Nombre y teléfono de contacto."
     >
       <ClienteForm
-        onSuccess={(cliente) => {
-          onCreated(cliente);
+        onSave={async (values) => {
+          const creado = await crearCliente(values);
+          onCreated(creado);
           onOpenChange(false);
         }}
         onCancel={() => onOpenChange(false)}
