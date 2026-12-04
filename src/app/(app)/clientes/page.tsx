@@ -2,7 +2,7 @@
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { ClientCardSkeleton } from "@/components/customer-card-skeleton";
+import { ClienteCardSkeleton } from "@/components/clientes/cliente-card-skeleton";
 import {
   User,
   Users,
@@ -16,22 +16,22 @@ import {
   SearchX,
 } from "lucide-react";
 
-import { FilterTabs, FilterOption } from "@/components/filtertabs";
+import { FilterTabs, FilterOption } from "@/components/shared/filter-tabs";
 import { useState, useEffect } from "react";
 
-import { CustomerCard } from "@/components/customer-card";
+import { ClienteCard } from "@/components/clientes/cliente-card";
 
 import { toast } from "sonner";
-import { ClienteFormDialog } from "@/components/customer-form-dialog";
-import type {  ClienteCreado, ListadoClientesResponse } from "@/types/customer";
+import { ClienteFormDialog } from "@/components/clientes/cliente-form-dialog";
+import type {  ClienteCreado, ListadoClientesResponse } from "@/types/cliente";
 import { listarClientes } from "@/lib/api/clientes";
 import { useDebounce } from "@/hooks/use-debounce";
-import { EmptyState } from "@/components/empty-state";
+import { EmptyState } from "@/components/shared/empty-state";
 import { useRouter } from "next/navigation";
 
 
 
-export default function CustomersPage() {
+export default function ClientesPage() {
   
   // BUSCADOR //////////////////
   const [search, setSearch] = useState("");
@@ -206,12 +206,13 @@ function getEmptyContent() {
           options={configFilters}
           activeFilter={activeFilter}
           onFilterChange={setActiveFilter}
+          ariaLabel="Filtrar clientes"
         />
       </div>
       {isLoading ? (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
           {Array.from({ length: 12 }).map((_, i) => (
-            <ClientCardSkeleton key={i} />
+            <ClienteCardSkeleton key={i} />
           ))}
         </div>
       ) : hasError ? (
@@ -227,7 +228,7 @@ function getEmptyContent() {
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
           {clientes.map((cliente) => (
-            <CustomerCard key={cliente.id} cliente={cliente} onVerFicha={(id) => router.push(`/customers/${id}`)}/>
+            <ClienteCard key={cliente.id} cliente={cliente} onSelect={(id) => router.push(`/clientes/${id}`)}/>
           ))}
         </div>
       )}

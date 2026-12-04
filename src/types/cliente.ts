@@ -1,3 +1,7 @@
+import type { VehiculoResumen } from "./vehiculo";
+import type { OrdenResumen } from "./orden";
+import type { TurnoResumen } from "./turno";
+
 // ---------- Alta de cliente ----------
 
 // POST /clientes: body
@@ -85,31 +89,11 @@ export interface ClienteDetalle {
 
   // DISTINCT Vehiculo de las OrdenTrabajo WHERE cliente_id = :id
   // (el vehículo no tiene dueño: se llega a él por las OT)
-  vehiculos: {
-    id: number; // Vehiculo.id
-    patente: string; // Vehiculo.patente
-    marca: string; // Vehiculo.marca
-    modelo: string; // Vehiculo.modelo
-    tipoVehiculo: string; // Vehiculo.tipo_vehiculo
-  }[];
-
+  vehiculos: VehiculoResumen[];
   // OrdenTrabajo WHERE cliente_id = :id, la más reciente primero
-  ordenes: {
-    id: number; // OrdenTrabajo.id
-    fechaIngreso: string; // OrdenTrabajo.fecha_ingreso (ISO 8601)
-    fechaEgreso: string | null; // OrdenTrabajo.fecha_egreso
-    vehiculoPatente: string; // Vehiculo.patente
-    estadoLabel: string; // TipoEstado.nombre del HistorialEstadoOT vigente (fecha_fin IS NULL)
-    descripcion: string; // Servicio.nombre de DetalleServicioOT, concatenados
-  }[];
-
-  // Turno WHERE cliente_id = :id, que no originó OT y con inicio_programado futuro
-  turnosProximos: {
-    id: number; // Turno.id
-    inicioProgramado: string; // Turno.inicio_programado
-    estado: string; // Turno.estado
-    descripcion: string; // Servicio.nombre de DetalleServicioTurno, por `orden`
-  }[];
+  ordenes: OrdenResumen[];
+  // Turno WHERE cliente_id = :id, sin OT originada y con inicio_programado futuro
+  turnosProximos: TurnoResumen[];
 }
 
 // PATCH /clientes/:id: body (misma forma que el alta; telegram_chat_id lo toca solo el bot)

@@ -1,6 +1,6 @@
 import { z } from "zod";
+import { soloDigitos } from "@/lib/text";
 
-const soloDigitos = (s: string) => s.replace(/\D/g, "");
 
 export const clienteSchema = z.object({
   nombre: z.string().trim().min(1, "Ingresá el nombre"),

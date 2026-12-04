@@ -1,6 +1,6 @@
 "use client";
 
-import { redirect } from "next/navigation";
+import { useRouter } from "next/navigation";
 
 import { useState } from "react";
 import { Card } from "@/components/ui/card";
@@ -8,7 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Checkbox } from "@/components/ui/checkbox";
-import { Logo } from "@/components/logo";
+import { Logo } from "@/components/shared/logo";
 import {
   ArrowRight,
   User,
@@ -39,6 +39,8 @@ const loginSchema = z.object({
 type LoginValues = z.infer<typeof loginSchema>;
 
 export default function LoginPage() {
+  const router = useRouter();
+
   const [showPass, setShowPass] = useState(false);
   const IconShowPass = showPass ? EyeClosed : Eye;
 
@@ -50,7 +52,7 @@ export default function LoginPage() {
   function onSubmit(values: LoginValues) {
     // TODO: acá va la llamada real al backend
     console.log(values);
-    redirect("/customers");
+    router.push("/clientes");
   }
 
   return (
@@ -80,16 +82,12 @@ export default function LoginPage() {
                   <FormLabel className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
                     Correo electrónico
                   </FormLabel>
-                  <FormControl>
-                    <div className="relative">
-                      <User className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-tertiary" />
-                      <Input
-                        className="border-slate-400 shadow-sm p-6 pl-10"
-                        placeholder="Ej. usuario@gmail.com"
-                        {...field}
-                      />
-                    </div>
-                  </FormControl>
+                  <div className="relative">
+                    <User className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-tertiary" />
+                    <FormControl>
+                      <Input className="border-slate-400 shadow-sm p-6 pl-10" placeholder="Ej. usuario@gmail.com" {...field} />
+                    </FormControl>
+                  </div>
                   <FormMessage />
                 </FormItem>
               )}
@@ -103,23 +101,26 @@ export default function LoginPage() {
                   <FormLabel className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
                     Contraseña
                   </FormLabel>
-                  <FormControl>
-                    <div className="relative">
-                      <Lock className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-tertiary" />
-                      <Input
-                        className="border-slate-400 shadow-sm p-6 pl-10"
-                        placeholder="Ej. MEC-0438"
-                        {...field}
-                      />
-                      <button
-                        className="absolute right-3 top-1/2 -translate-y-1/2"
-                        onClick={() => setShowPass(!showPass)}
+                  <div className="relative">
+                    <Lock className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-tertiary" />
+                    <FormControl>
+                        <Input
+                          className="border-slate-400 shadow-sm p-6 pl-10 pr-10"
+                          placeholder="Ingresá tu contraseña"
+                          type={showPass ? "text" : "password"}
+                          {...field}
+                        />
+                    </FormControl>
+                    <button
+                      type="button"
+                      aria-label={showPass ? "Ocultar contraseña" : "Mostrar contraseña"}
+                      className="absolute right-3 top-1/2 -translate-y-1/2"
+                      onClick={() => setShowPass(!showPass)}
                       >
-                        {/*variable definida al principio*/}
-                        <IconShowPass className="h-4 w-4 text-slate-600" />
-                      </button>
-                    </div>
-                  </FormControl>
+                      {/* variable definida al principio */}
+                      <IconShowPass className="h-4 w-4 text-slate-600" />
+                    </button>
+                  </div>
                   <FormMessage />
                 </FormItem>
               )}

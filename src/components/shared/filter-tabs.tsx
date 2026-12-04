@@ -11,17 +11,19 @@ interface FilterTabsProps {
   options: FilterOption[];
   activeFilter: string;
   onFilterChange: (value: string) => void;
+  ariaLabel: string;
 }
 
 function FilterTabs({
   options,
   activeFilter,
   onFilterChange,
+  ariaLabel,
 }: FilterTabsProps) {
   return (
     <div
       role="group"
-      aria-label="Filtrar clientes"
+      aria-label={ariaLabel}
       className="flex w-screen gap-3 overflow-x-auto pr-12 scrollbar-none"
     >
       {options.map((opt) => {

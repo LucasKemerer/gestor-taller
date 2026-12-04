@@ -7,15 +7,15 @@ import { toast } from "sonner";
 import { parseId } from "@/lib/params";
 import { obtenerCliente, darDeBajaCliente } from "@/lib/api/clientes";
 import { ApiError } from "@/lib/api/api-error";
-import { ClienteEditDialog } from "@/components/customer-edit-dialog";
-import { ConfirmDialog } from "@/components/confirm-dialog";
-import type { ClienteDetalle } from "@/types/customer";
+import { ClienteEditDialog } from "@/components/clientes/cliente-edit-dialog";
+import { ConfirmDialog } from "@/components/shared/confirm-dialog";
+import type { ClienteDetalle } from "@/types/cliente";
 
-export default function CustomerDetailPage() {
+export default function ClienteDetallePage() {
   const router = useRouter();
   const params = useParams<{ id: string }>();
   const id = parseId(params.id);
-  if (id === null) notFound(); // /customers/abc → 404 en vez de pedir NaN
+  if (id === null) notFound(); // /clientes/abc → 404 en vez de pedir NaN
 
   // TODO 1: estado de la carga, igual que en la lista:
   //   resultado = { key, status: "ok", data } | { key, status: "error", notFound: boolean } | null
@@ -29,7 +29,7 @@ export default function CustomerDetailPage() {
     try {
       await darDeBajaCliente(id!);
       toast.success("Cliente dado de baja");
-      router.push("/customers");
+      router.push("/clientes");
     } catch (error) {
       // TODO 2: si es un ApiError 409, mostrar el motivo; otro error, mensaje genérico.
       //         Volvé a lanzar el error para que ConfirmDialog sepa que falló (no cierre).

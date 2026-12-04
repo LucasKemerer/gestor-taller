@@ -1,8 +1,8 @@
 "use client";
 
-import { ResponsiveDialog } from "@/components/responsive-dialog";
-import { ClienteForm } from "./customer-form"; // ajustá el import al nombre real de tu archivo
-import type { ClienteCreado } from "@/types/customer";
+import { ResponsiveDialog } from "@/components/shared/responsive-dialog";
+import { ClienteForm } from "./cliente-form"; // ajustá el import al nombre real de tu archivo
+import type { ClienteCreado } from "@/types/cliente";
 import { crearCliente } from "@/lib/api/clientes";
 
 interface ClienteFormDialogProps {

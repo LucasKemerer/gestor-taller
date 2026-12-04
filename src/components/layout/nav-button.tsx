@@ -10,14 +10,14 @@ function NavButton({
   href: string;
 }) {
   const pathname = usePathname();
-  const isActive = pathname === href;
+  const isActive = pathname === href || pathname.startsWith(`${href}/`);
   return (
     <Link
       href={href}
       className={`flex flex-col text-center items-center p-2 transition-all ${
         isActive
           ? "text-primary-strong"
-          : "text-foreground-muted hover:text-gray-400"
+          : "text-muted-foreground hover:text-gray-400"
       }`}
     >
       {children}

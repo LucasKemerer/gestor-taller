@@ -1,10 +1,10 @@
 import { Card } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
 
-export function ClientCardSkeleton() {
+export function ClienteCardSkeleton() {
   return (
     <Card className="gap-3 p-4 m-2">
-      {/* Fila superior: avatar + nombre/tipo + badge de estado — mismo layout que ClientCard */}
+      {/* Fila superior: avatar + nombre/tipo + badge de estado — mismo layout que ClienteCard */}
       <div className="flex items-start justify-between gap-2">
         <div className="flex items-center gap-3">
           <Skeleton className="h-10 w-10 shrink-0 rounded-full" />

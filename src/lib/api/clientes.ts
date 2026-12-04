@@ -1,5 +1,5 @@
-import customerData from "@/mocks/customer.json";
-import created from "@/mocks/customer-created.json";
+import clientesData from "@/mocks/clientes.json";
+import created from "@/mocks/cliente-creado.json";
 import type {
   ClienteCreateInput,
   ClienteCreado,
@@ -7,9 +7,10 @@ import type {
   ListadoClientesResponse,
   ClienteDetalle,
   ClienteUpdateInput,
-} from "@/types/customer";
-import detail from "@/mocks/customer-detail.json";
+} from "@/types/cliente";
+import detail from "@/mocks/cliente-detalle.json";
 import { ApiError } from "./api-error";
+import { normalizar, compacto, soloDigitos } from "@/lib/text";
 
 
 // Solo para probar la pantalla de error. TRUE LO GENERA
@@ -19,20 +20,13 @@ export const SIMULAR_ERROR = false;
 
 // Simula la tabla Cliente mientras no haya backend. Se reinicia al recargar la
 // página: sirve solo para ver el flujo completo (crear → aparece en la lista).
-const clientesMock: ClienteResumen[] = [...(customerData as ClienteResumen[])];
+const clientesMock: ClienteResumen[] = [...(clientesData as ClienteResumen[])];
 let nextId = 149;
 
 const delay = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
 // BUSQUEDA
-// "Méndez" → "mendez": minúsculas y sin acentos (la ñ también queda como n)
-const normalizar = (s: string) =>
-  s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
 
-const soloDigitos = (s: string) => s.replace(/\D/g, "");
-
-// Solo letras y números, sin espacios ni símbolos: "AB 342 CD" → "ab342cd"
-const compacto = (s: string) => normalizar(s).replace(/[^a-z0-9]/g, "");
 
 // Con menos dígitos que esto, una búsqueda numérica todavía no filtra
 const MIN_DIGITOS = 3;
@@ -96,6 +90,17 @@ if (SIMULAR_ERROR) throw new Error("fallo simulado");
   // TODO backend: fetch(`/api/clientes?filtro=${filtro}&q=${encodeURIComponent(q)}`)
 }
 
+
+
+const digitos = (s: string) => s.replace(/\D/g, "");
+// El backend real normaliza el teléfono (ver la nota del paso del schema); acá
+// se comparan solo los dígitos, lo mínimo para poder probar el 409.
+const telefonoEnUso = (telefono: string, exceptoId?: number) =>
+  clientesMock.some(
+    (c) => c.id !== exceptoId && digitos(c.telefono) === digitos(telefono),
+  );
+
+
 // POST /clientes
 export async function crearCliente(input: ClienteCreateInput): Promise<ClienteCreado> {
   await delay(600);
@@ -128,16 +133,9 @@ export async function crearCliente(input: ClienteCreateInput): Promise<ClienteCr
 }
 
 
-// A PARTIR DE ACA ES POR LA FICHA
 
-const digitos = (s: string) => s.replace(/\D/g, "");
 
-// El backend real normaliza el teléfono (ver la nota del paso del schema); acá
-// se comparan solo los dígitos, lo mínimo para poder probar el 409.
-const telefonoEnUso = (telefono: string, exceptoId?: number) =>
-  clientesMock.some(
-    (c) => c.id !== exceptoId && digitos(c.telefono) === digitos(telefono),
-  );
+
 
 // GET /clientes/:id
 export async function obtenerCliente(id: number): Promise<ClienteDetalle> {

@@ -11,12 +11,11 @@ import {
   Car,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
-import type { ClienteResumen } from "@/types/customer";
+import type { ClienteResumen } from "@/types/cliente";
 
-interface ClientCardProps {
+interface ClienteCardProps {
   cliente: ClienteResumen;
-  onVerFicha?: (id: number) => void;
-  onCobrar?: (id: string) => void;
+  onSelect?: (id: number) => void;
 }
 
 // Un solo lugar que decide el color según el estado 
@@ -42,10 +41,10 @@ function getEtiquetaAccion(cliente: ClienteResumen) {
   return "Ficha";
 }
 
-export function CustomerCard({
+export function ClienteCard({
   cliente,
-  onVerFicha,
-}: ClientCardProps) {
+  onSelect,
+}: ClienteCardProps) {
   const { resumenActividad: resumen } = cliente;
   const iniciales =  `${cliente.nombre[0]}${cliente.apellido[0]}`.toUpperCase();
 
@@ -103,7 +102,7 @@ export function CustomerCard({
         <Button
           variant="outline"
           className="flex-1 justify-between"
-          onClick={() => onVerFicha?.(cliente.id)}
+          onClick={() => onSelect?.(cliente.id)}
         >
           {getEtiquetaAccion(cliente)}
           <ChevronRight className="h-4 w-4" />

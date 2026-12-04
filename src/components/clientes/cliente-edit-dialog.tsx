@@ -1,9 +1,9 @@
 "use client";
 
-import { ResponsiveDialog } from "@/components/responsive-dialog";
-import { ClienteForm } from "./customer-form";
+import { ResponsiveDialog } from "@/components/shared/responsive-dialog";
+import { ClienteForm } from "./cliente-form";
 import { modificarCliente } from "@/lib/api/clientes";
-import type { ClienteDetalle } from "@/types/customer";
+import type { ClienteDetalle } from "@/types/cliente";
 
 interface ClienteEditDialogProps {
   cliente: ClienteDetalle;
