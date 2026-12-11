@@ -1,67 +1,153 @@
 "use client";
 
-import { useParams, useRouter, notFound } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useState } from "react";
+import { notFound, useParams, useRouter } from "next/navigation";
 import { toast } from "sonner";
+import { Car, ClipboardList, Plus, TriangleAlert } from "lucide-react";
 
+import { Button } from "@/components/ui/button";
+import { PageHeader } from "@/components/shared/page-header";
+import { Section } from "@/components/shared/section";
+import { EmptyState } from "@/components/shared/empty-state";
+import { Fab } from "@/components/shared/fab";
+import { ConfirmDialog } from "@/components/shared/confirm-dialog";
+import { ClienteHero } from "@/components/clientes/cliente-hero";
+import { ClienteEditDialog } from "@/components/clientes/cliente-edit-dialog";
+import { VehiculoCard } from "@/components/vehiculos/vehiculo-card";
+import { OrdenCard } from "@/components/ordenes/orden-card";
+import { TurnoRow } from "@/components/turnos/turno-row";
+
+import { useRemoteData } from "@/hooks/use-remote-data";
 import { parseId } from "@/lib/params";
 import { obtenerCliente, darDeBajaCliente } from "@/lib/api/clientes";
 import { ApiError } from "@/lib/api/api-error";
-import { ClienteEditDialog } from "@/components/clientes/cliente-edit-dialog";
-import { ConfirmDialog } from "@/components/shared/confirm-dialog";
-import type { ClienteDetalle } from "@/types/cliente";
 
 export default function ClienteDetallePage() {
   const router = useRouter();
-  const params = useParams<{ id: string }>();
-  const id = parseId(params.id);
-  if (id === null) notFound(); // /clientes/abc → 404 en vez de pedir NaN
+  const id = parseId(useParams<{ id: string }>().id);
+  if (id === null) notFound(); // /clientes/abc → 404
 
-  // TODO 1: estado de la carga, igual que en la lista:
-  //   resultado = { key, status: "ok", data } | { key, status: "error", notFound: boolean } | null
-  //   requestKey = `${id}:${refreshKey}` → isLoading y hasError derivados.
-  //   Si el error es un ApiError 404, tiene que terminar en notFound().
-
+  const {
+    data: cliente,
+    isLoading,
+    error,
+    reload,
+  } = useRemoteData(`cliente:${id}`, () => obtenerCliente(id));
   const [editOpen, setEditOpen] = useState(false);
   const [bajaOpen, setBajaOpen] = useState(false);
 
-  async function handleBaja() {
+  if (error instanceof ApiError && error.status === 404) notFound();
+
+  const handleBaja = async () => {
     try {
-      await darDeBajaCliente(id!);
+      await darDeBajaCliente(id);
       toast.success("Cliente dado de baja");
       router.push("/clientes");
-    } catch (error) {
-      // TODO 2: si es un ApiError 409, mostrar el motivo; otro error, mensaje genérico.
-      //         Volvé a lanzar el error para que ConfirmDialog sepa que falló (no cierre).
-      throw error;
+    } catch (e) {
+      toast.error(
+        e instanceof ApiError && e.status === 409
+          ? "No se puede dar de baja: tiene una orden o turno pendiente"
+          : "No se pudo dar de baja",
+      );
+      throw e; // para que ConfirmDialog quede abierto
     }
+  };
+
+  if (isLoading) {
+    return (
+      <div className="space-y-4 p-4">
+        <div className="bg-muted h-40 animate-pulse rounded-xl" />
+        <div className="bg-muted h-32 animate-pulse rounded-xl" />
+        <div className="bg-muted h-32 animate-pulse rounded-xl" />
+      </div>
+    );
   }
 
-  // TODO 3: skeleton mientras carga y pantalla de error con "Reintentar" (EmptyState ya existe)
+  if (error || !cliente) {
+    return (
+      <div className="p-4">
+        <PageHeader title="Ficha de cliente" backHref="/clientes" />
+        <EmptyState
+          icon={<TriangleAlert />}
+          title="No pudimos cargar el cliente"
+          description="Revisá tu conexión e intentá de nuevo."
+          action={
+            <Button variant="outline" onClick={reload}>
+              Reintentar
+            </Button>
+          }
+        />
+      </div>
+    );
+  }
 
   return (
     <div className="p-4">
-        <h1>cargo</h1>
-      {/* TODO 4: encabezado: botón volver (router.back), nombre completo,
-          badge "Telegram vinculado" si corresponde */}
+      <PageHeader title="Ficha de cliente" backHref="/clientes" />
+      <div className="space-y-6">
+        <ClienteHero
+          cliente={cliente}
+          onEdit={() => setEditOpen(true)}
+          onDelete={() => setBajaOpen(true)}
+        />
 
-      {/* TODO 5: datos de contacto (teléfono) + botones "Editar" (setEditOpen) y "Dar de baja" (setBajaOpen) */}
+        <div className="grid gap-6 lg:grid-cols-3 lg:items-start">
+          <div className="space-y-6">
+            {cliente.turnosProximos.length > 0 && (
+              <Section
+                title="Turnos próximos"
+                count={cliente.turnosProximos.length}
+              >
+                <div className="space-y-2">
+                  {cliente.turnosProximos.map((t) => (
+                    <TurnoRow key={t.id} turno={t} />
+                  ))}
+                </div>
+              </Section>
+            )}
+            <Section
+              title="Vehículos atendidos"
+              count={cliente.vehiculos.length}
+              isEmpty={cliente.vehiculos.length === 0}
+              empty={
+                <EmptyState
+                  className="py-8"
+                  icon={<Car />}
+                  title="Sin vehículos atendidos"
+                  description="Aparecen acá cuando el cliente tenga una orden de trabajo."
+                />
+              }
+            >
+              <div className="grid gap-3">
+                {cliente.vehiculos.map((v) => (
+                  <VehiculoCard key={v.id} vehiculo={v} />
+                ))}
+              </div>
+            </Section>
+          </div>
 
-      {/* TODO 6: tres secciones: vehículos, órdenes, turnos próximos.
-          Cada una con su EmptyState si la lista viene vacía.
-          Por ahora no navegan a ningún lado (esas pantallas todavía no existen). */}
-
-      {/* Montalos cuando ya tengas `cliente` cargado (data) */}
-      {/* <ClienteEditDialog cliente={data} open={editOpen} onOpenChange={setEditOpen}
-            onUpdated={() => setRefreshKey((k) => k + 1)} /> */}
-      <ConfirmDialog
-        open={bajaOpen}
-        onOpenChange={setBajaOpen}
-        title="¿Dar de baja al cliente?"
-        description="Dejará de aparecer en el listado. Sus órdenes y su historial se conservan."
-        confirmLabel="Dar de baja"
-        onConfirm={handleBaja}
-      />
+          <Section
+            className="lg:col-span-2"
+            title="Órdenes de trabajo"
+            count={cliente.ordenes.length}
+            isEmpty={cliente.ordenes.length === 0}
+            empty={
+              <EmptyState
+                className="py-8"
+                icon={<ClipboardList />}
+                title="Sin órdenes de trabajo"
+                description="Las órdenes de este cliente aparecen acá."
+              />
+            }
+          >
+            <div className="grid gap-3 sm:grid-cols-2">
+              {cliente.ordenes.map((o) => (
+                <OrdenCard key={o.id} orden={o} />
+              ))}
+            </div>
+          </Section>
+        </div>
+      </div>
     </div>
   );
 }

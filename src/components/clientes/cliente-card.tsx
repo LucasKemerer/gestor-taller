@@ -1,74 +1,61 @@
 "use client";
 
 import { Card } from "@/components/ui/card";
-import { Avatar, AvatarFallback } from "@/components/ui/avatar";
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import {
-  Phone,
-  MessageSquare,
-  ChevronRight,
-  Car,
-} from "lucide-react";
-import { cn } from "@/lib/utils";
+import { Phone, MessageSquare, ChevronRight, Car } from "lucide-react";
 import type { ClienteResumen } from "@/types/cliente";
+import { InitialsAvatar } from "../shared/initials-avatar";
+import { PlateBadge } from "../shared/patente-badge";
+import { EstadoBadge, type EstadoTone } from "@/components/shared/estado-badge";
 
 interface ClienteCardProps {
   cliente: ClienteResumen;
   onSelect?: (id: number) => void;
 }
 
-// Un solo lugar que decide el color según el estado 
-function getEstadoBadgeClasses(resumen: ClienteResumen["resumenActividad"]) {
+// Un solo lugar que decide el color según el estado
+function getEstadoTone(
+  resumen: ClienteResumen["resumenActividad"],
+): EstadoTone {
   switch (resumen.situacion) {
     case "ot_en_curso":
-      if (resumen.enEspera) {
-        return "bg-warning-bg text-warning";
-      } else {
-        return "bg-tertiary/10 text-tertiary-strong";
-      }
+      return resumen.enEspera ? "warning" : "info";
     case "turno_programado":
-      return "bg-success-bg text-success-text";
+      return "success";
     case "sin_actividad":
-      return "bg-muted text-muted-foreground";
+      return "neutral";
   }
 }
 
 // Esto es puramente copy de UI (qué dice el botón), no dato de negocio —
 // por eso se resuelve acá y no viaja como campo del backend.
 function getEtiquetaAccion(cliente: ClienteResumen) {
-  if (cliente.resumenActividad.situacion === "sin_actividad") return "Historial";
+  if (cliente.resumenActividad.situacion === "sin_actividad")
+    return "Historial";
   return "Ficha";
 }
 
-export function ClienteCard({
-  cliente,
-  onSelect,
-}: ClienteCardProps) {
+export function ClienteCard({ cliente, onSelect }: ClienteCardProps) {
   const { resumenActividad: resumen } = cliente;
-  const iniciales =  `${cliente.nombre[0]}${cliente.apellido[0]}`.toUpperCase();
 
   return (
-    <Card className="gap-3 p-4 m-2">
+    <Card className="m-2 gap-3 p-4">
       <div className="flex items-start justify-between gap-2">
         <div className="flex items-center gap-3">
-          <Avatar>
-            <AvatarFallback className="bg-muted font-semibold text-muted-foreground">
-              {iniciales}
-            </AvatarFallback>
-          </Avatar>
-          <p className="font-bold line-clamp-1">{cliente.nombre} {cliente.apellido}</p>
+          <InitialsAvatar nombre={cliente.nombre} apellido={cliente.apellido} />
+          <p className="line-clamp-1 font-bold">
+            {cliente.nombre} {cliente.apellido}
+          </p>
         </div>
 
-        <Badge
-          className={cn("shrink-0", getEstadoBadgeClasses(resumen))}
-        >
-          {resumen.estadoLabel}
-        </Badge>
+        <EstadoBadge
+          label={resumen.estadoLabel}
+          tone={getEstadoTone(resumen)}
+        />
       </div>
 
       {/* Sub-card: siempre vehículo + descripción, nunca un formato distinto según el caso */}
-      <div className="flex items-center justify-between gap-2 rounded-xl border border-border bg-muted/40 p-3">
+      <div className="border-border bg-muted/40 flex items-center justify-between gap-2 rounded-xl border p-3">
         <div className="min-w-0">
           <div className="flex items-center gap-2">
             {resumen.vehiculoModelo && (
@@ -77,19 +64,14 @@ export function ClienteCard({
               </span>
             )}
             {resumen.vehiculoPatente && (
-              <Badge
-                variant="outline"
-                className="shrink-0 font-mono text-[0.65rem]"
-              >
-                {resumen.vehiculoPatente}
-              </Badge>
+              <PlateBadge digitos={resumen.vehiculoPatente} size="sm" />
             )}
           </div>
-          <p className="truncate text-sm text-muted-foreground">
+          <p className="text-muted-foreground truncate text-sm">
             {resumen.descripcion}
           </p>
         </div>
-        <Car className="h-5 w-5 shrink-0 text-muted-foreground" />
+        <Car className="text-muted-foreground h-5 w-5 shrink-0" />
       </div>
 
       <div className="flex items-center gap-2">
@@ -107,7 +89,6 @@ export function ClienteCard({
           {getEtiquetaAccion(cliente)}
           <ChevronRight className="h-4 w-4" />
         </Button>
-   
       </div>
     </Card>
   );

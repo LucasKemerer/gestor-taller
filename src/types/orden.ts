@@ -12,10 +12,10 @@ export interface OrdenResumen {
   // Servicio.nombre de cada DetalleServicioOT. Es un array (y no un texto ya armado)
   // para que cada pantalla decida cómo mostrarlo: lista, "+2 más", etc.
   servicios: string[];
-  // Solo si el HistorialEstadoOT vigente tiene etapa_servicio_id. null si la OT terminó
-  // o está en un estado fuera del plan (Presupuestada, Entregado).
-  // etapaActual y totalEtapas se cuentan sobre la secuencia concatenada de todos los
-  // servicios del turno (DetalleServicioTurno.orden + EtapaServicio.orden): en el
-  // ejemplo del informe 6.7.2, "Pintura" es la etapa 4 de 6.
+  // Etapa actual dentro de la secuencia del turno que originó la OT
+  // (DetalleServicioTurno.orden + EtapaServicio.orden). Como toda OT nace de un turno,
+  // siempre se puede calcular. Es null solo cuando el HistorialEstadoOT vigente no
+  // tiene etapa_servicio_id (estados fuera del plan: Presupuestada, Entregado).
+  // Ejemplo del informe 6.7.2: "Pintura" es la etapa 4 de 6.
   progreso: { etapaActual: number; totalEtapas: number } | null;
 }
