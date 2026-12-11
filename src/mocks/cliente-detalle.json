@@ -1,0 +1,308 @@
+[
+  {
+    "id": 1,
+    "nombre": "Carlos",
+    "apellido": "Méndez",
+    "telefono": "+5493434820993",
+    "telegramVinculado": true,
+    "activo": true,
+    "vehiculos": [
+      {
+        "id": 10,
+        "patente": "AB 342 CD",
+        "marca": "Toyota",
+        "modelo": "Hilux SRV",
+        "tipoVehiculo": "camioneta",
+        "enTaller": true,
+        "ordenEnCursoId": 1084,
+        "ultimoEgreso": null
+      },
+      {
+        "id": 11,
+        "patente": "AA 118 KL",
+        "marca": "Ford",
+        "modelo": "Fiesta",
+        "tipoVehiculo": "auto",
+        "enTaller": false,
+        "ordenEnCursoId": null,
+        "ultimoEgreso": "2026-06-04T17:30:00.000Z"
+      },
+      {
+        "id": 11,
+        "patente": "AA 118 KL",
+        "marca": "Ford",
+        "modelo": "Fiesta",
+        "tipoVehiculo": "auto",
+        "enTaller": false,
+        "ordenEnCursoId": null,
+        "ultimoEgreso": "2026-06-04T17:30:00.000Z"
+      },
+      {
+        "id": 11,
+        "patente": "AA 118 KL",
+        "marca": "Ford",
+        "modelo": "Fiesta",
+        "tipoVehiculo": "auto",
+        "enTaller": false,
+        "ordenEnCursoId": null,
+        "ultimoEgreso": "2026-06-04T17:30:00.000Z"
+      },
+      {
+        "id": 11,
+        "patente": "AA 118 KL",
+        "marca": "Ford",
+        "modelo": "Fiesta",
+        "tipoVehiculo": "auto",
+        "enTaller": false,
+        "ordenEnCursoId": null,
+        "ultimoEgreso": "2026-06-04T17:30:00.000Z"
+      },
+      {
+        "id": 11,
+        "patente": "AA 118 KL",
+        "marca": "Ford",
+        "modelo": "Fiesta",
+        "tipoVehiculo": "auto",
+        "enTaller": false,
+        "ordenEnCursoId": null,
+        "ultimoEgreso": "2026-06-04T17:30:00.000Z"
+      }
+    ],
+    "ordenes": [
+      {
+        "id": 1084,
+        "fechaIngreso": "2026-11-23T08:10:00.000Z",
+        "fechaEgreso": null,
+        "vehiculo": {
+          "id": 10,
+          "patente": "AB 342 CD",
+          "marca": "Toyota",
+          "modelo": "Hilux SRV"
+        },
+        "estadoLabel": "Pintura",
+        "enEspera": false,
+        "servicios": [
+          "Reparación de guardabarros",
+          "Pintura de lateral completo"
+        ],
+        "progreso": { "etapaActual": 4, "totalEtapas": 6 }
+      },
+      {
+        "id": 1084,
+        "fechaIngreso": "2026-11-23T08:10:00.000Z",
+        "fechaEgreso": null,
+        "vehiculo": {
+          "id": 10,
+          "patente": "AB 342 CD",
+          "marca": "Toyota",
+          "modelo": "Hilux SRV"
+        },
+        "estadoLabel": "Pintura",
+        "enEspera": false,
+        "servicios": [
+          "Reparación de guardabarros",
+          "Pintura de lateral completo"
+        ],
+        "progreso": { "etapaActual": 4, "totalEtapas": 6 }
+      },
+      {
+        "id": 1084,
+        "fechaIngreso": "2026-11-23T08:10:00.000Z",
+        "fechaEgreso": null,
+        "vehiculo": {
+          "id": 10,
+          "patente": "AB 342 CD",
+          "marca": "Toyota",
+          "modelo": "Hilux SRV"
+        },
+        "estadoLabel": "Pintura",
+        "enEspera": false,
+        "servicios": [
+          "Reparación de guardabarros",
+          "Pintura de lateral completo"
+        ],
+        "progreso": { "etapaActual": 4, "totalEtapas": 6 }
+      },
+      {
+        "id": 1084,
+        "fechaIngreso": "2026-11-23T08:10:00.000Z",
+        "fechaEgreso": null,
+        "vehiculo": {
+          "id": 10,
+          "patente": "AB 342 CD",
+          "marca": "Toyota",
+          "modelo": "Hilux SRV"
+        },
+        "estadoLabel": "Pintura",
+        "enEspera": false,
+        "servicios": [
+          "Reparación de guardabarros",
+          "Pintura de lateral completo"
+        ],
+        "progreso": { "etapaActual": 4, "totalEtapas": 6 }
+      },
+      {
+        "id": 1084,
+        "fechaIngreso": "2026-11-23T08:10:00.000Z",
+        "fechaEgreso": null,
+        "vehiculo": {
+          "id": 10,
+          "patente": "AB 342 CD",
+          "marca": "Toyota",
+          "modelo": "Hilux SRV"
+        },
+        "estadoLabel": "Pintura",
+        "enEspera": false,
+        "servicios": [
+          "Reparación de guardabarros",
+          "Pintura de lateral completo"
+        ],
+        "progreso": { "etapaActual": 4, "totalEtapas": 6 }
+      },
+      {
+        "id": 962,
+        "fechaIngreso": "2026-06-02T08:00:00.000Z",
+        "fechaEgreso": "2026-06-04T17:30:00.000Z",
+        "vehiculo": {
+          "id": 11,
+          "patente": "AA 118 KL",
+          "marca": "Ford",
+          "modelo": "Fiesta"
+        },
+        "estadoLabel": "Entregado",
+        "enEspera": false,
+        "servicios": ["Pulido completo"],
+        "progreso": null
+      },
+      {
+        "id": 962,
+        "fechaIngreso": "2026-06-02T08:00:00.000Z",
+        "fechaEgreso": "2026-06-04T17:30:00.000Z",
+        "vehiculo": {
+          "id": 11,
+          "patente": "AA 118 KL",
+          "marca": "Ford",
+          "modelo": "Fiesta"
+        },
+        "estadoLabel": "Entregado",
+        "enEspera": false,
+        "servicios": ["Pulido completo"],
+        "progreso": null
+      },
+      {
+        "id": 962,
+        "fechaIngreso": "2026-06-02T08:00:00.000Z",
+        "fechaEgreso": "2026-06-04T17:30:00.000Z",
+        "vehiculo": {
+          "id": 11,
+          "patente": "AA 118 KL",
+          "marca": "Ford",
+          "modelo": "Fiesta"
+        },
+        "estadoLabel": "Entregado",
+        "enEspera": false,
+        "servicios": ["Pulido completo"],
+        "progreso": null
+      },
+      {
+        "id": 962,
+        "fechaIngreso": "2026-06-02T08:00:00.000Z",
+        "fechaEgreso": "2026-06-04T17:30:00.000Z",
+        "vehiculo": {
+          "id": 11,
+          "patente": "AA 118 KL",
+          "marca": "Ford",
+          "modelo": "Fiesta"
+        },
+        "estadoLabel": "Entregado",
+        "enEspera": false,
+        "servicios": ["Pulido completo"],
+        "progreso": null
+      },
+      {
+        "id": 962,
+        "fechaIngreso": "2026-06-02T08:00:00.000Z",
+        "fechaEgreso": "2026-06-04T17:30:00.000Z",
+        "vehiculo": {
+          "id": 11,
+          "patente": "AA 118 KL",
+          "marca": "Ford",
+          "modelo": "Fiesta"
+        },
+        "estadoLabel": "Entregado",
+        "enEspera": false,
+        "servicios": ["Pulido completo"],
+        "progreso": null
+      },
+      {
+        "id": 962,
+        "fechaIngreso": "2026-06-02T08:00:00.000Z",
+        "fechaEgreso": "2026-06-04T17:30:00.000Z",
+        "vehiculo": {
+          "id": 11,
+          "patente": "AA 118 KL",
+          "marca": "Ford",
+          "modelo": "Fiesta"
+        },
+        "estadoLabel": "Entregado",
+        "enEspera": false,
+        "servicios": ["Pulido completo"],
+        "progreso": null
+      }
+    ],
+    "turnosProximos": [
+      {
+        "id": 301,
+        "inicioProgramado": "2026-12-02T09:00:00.000Z",
+        "estado": "Confirmado",
+        "tipoVehiculo": "auto",
+        "servicios": ["Revisión y presupuesto"]
+      },
+      {
+        "id": 301,
+        "inicioProgramado": "2026-12-02T09:00:00.000Z",
+        "estado": "Confirmado",
+        "tipoVehiculo": "auto",
+        "servicios": ["Revisión y presupuesto"]
+      }
+    ]
+  },
+  {
+    "id": 2,
+    "nombre": "Mariana",
+    "apellido": "Costa",
+    "telefono": "+5493434310244",
+    "telegramVinculado": false,
+    "activo": true,
+    "vehiculos": [
+      {
+        "id": 12,
+        "patente": "AD 912 OP",
+        "marca": "Volkswagen",
+        "modelo": "Golf GTI",
+        "tipoVehiculo": "auto",
+        "enTaller": true,
+        "ordenEnCursoId": 1090,
+        "ultimoEgreso": null
+      }
+    ],
+    "ordenes": [
+      {
+        "id": 1090,
+        "fechaIngreso": "2026-12-01T11:00:00.000Z",
+        "fechaEgreso": null,
+        "vehiculo": {
+          "id": 12,
+          "patente": "AD 912 OP",
+          "marca": "Volkswagen",
+          "modelo": "Golf GTI"
+        },
+        "estadoLabel": "Presupuestada",
+        "enEspera": true,
+        "servicios": ["Pulido completo"],
+        "progreso": null
+      }
+    ],
+    "turnosProximos": []
+  }
+]

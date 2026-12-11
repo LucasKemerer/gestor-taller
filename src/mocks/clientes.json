@@ -1,0 +1,52 @@
+[
+  {
+    "id": 1, "nombre": "Carlos", "apellido": "Méndez", "telefono": "+5493434820993",
+    "telegramVinculado": true, "cantidadVehiculos": 2,
+    "resumenActividad": {
+      "situacion": "ot_en_curso", "estadoLabel": "Pintura", "enEspera": false,
+      "ordenTrabajoId": 1084, "vehiculoPatente": "AB 342 CD", "vehiculoModelo": "Toyota Hilux SRV",
+      "tipoVehiculo": "camioneta",
+      "descripcion": "Reparación de guardabarros, Pintura de lateral completo"
+    }
+  },
+  {
+    "id": 2, "nombre": "Mariana", "apellido": "Costa", "telefono": "+5493434310244",
+    "telegramVinculado": false, "cantidadVehiculos": 1,
+    "resumenActividad": {
+      "situacion": "ot_en_curso", "estadoLabel": "Presupuestada", "enEspera": true,
+      "ordenTrabajoId": 1090, "vehiculoPatente": "AD 912 OP", "vehiculoModelo": "Volkswagen Golf GTI",
+      "tipoVehiculo": "auto",
+      "descripcion": "Pulido completo"
+    }
+  },
+  {
+    "id": 3, "nombre": "Laura", "apellido": "Benítez", "telefono": "+5493434577120",
+    "telegramVinculado": true, "cantidadVehiculos": 1,
+    "resumenActividad": {
+      "situacion": "ot_en_curso", "estadoLabel": "Listo para retirar", "enEspera": false,
+      "ordenTrabajoId": 1087, "vehiculoPatente": "AE 455 FG", "vehiculoModelo": "Chevrolet Cruze",
+      "tipoVehiculo": "auto",
+      "descripcion": "Limpieza de interior"
+    }
+  },
+  {
+    "id": 4, "nombre": "Esteban", "apellido": "Rossi", "telefono": "+5493434672033",
+    "telegramVinculado": true, "cantidadVehiculos": 1,
+    "resumenActividad": {
+      "situacion": "turno_programado", "estadoLabel": "Hoy 15:00 hs", "enEspera": false,
+      "ordenTrabajoId": null, "vehiculoPatente": null, "vehiculoModelo": null,
+      "tipoVehiculo": "auto",
+      "descripcion": "Revisión y presupuesto"
+    }
+  },
+  {
+    "id": 5, "nombre": "Alejandro", "apellido": "Gómez", "telefono": "+5493434901234",
+    "telegramVinculado": false, "cantidadVehiculos": 3,
+    "resumenActividad": {
+      "situacion": "sin_actividad", "estadoLabel": "Sin órdenes", "enEspera": false,
+      "ordenTrabajoId": null, "vehiculoPatente": null, "vehiculoModelo": null,
+      "tipoVehiculo": null,
+      "descripcion": "Último servicio hace 3 meses"
+    }
+  }
+]
