@@ -148,6 +148,26 @@ export default function ClienteDetallePage() {
           </Section>
         </div>
       </div>
+      <Fab
+        label="Nueva orden"
+        icon={<Plus className="stroke-3" />}
+        onClick={() => toast.info("Disponible cuando armemos Órdenes")}
+      />
+
+      <ClienteEditDialog
+        cliente={cliente}
+        open={editOpen}
+        onOpenChange={setEditOpen}
+        onUpdated={reload}
+      />
+      <ConfirmDialog
+        open={bajaOpen}
+        onOpenChange={setBajaOpen}
+        title="¿Dar de baja al cliente?"
+        description="Dejará de aparecer en el listado. Sus órdenes y su historial se conservan."
+        confirmLabel="Dar de baja"
+        onConfirm={handleBaja}
+      />
     </div>
   );
 }
