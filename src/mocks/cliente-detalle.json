@@ -18,7 +18,7 @@
         "ultimoEgreso": null
       },
       {
-        "id": 11,
+        "id": 12,
         "patente": "AA 118 KL",
         "marca": "Ford",
         "modelo": "Fiesta",
@@ -28,7 +28,7 @@
         "ultimoEgreso": "2026-06-04T17:30:00.000Z"
       },
       {
-        "id": 11,
+        "id": 13,
         "patente": "AA 118 KL",
         "marca": "Ford",
         "modelo": "Fiesta",
@@ -38,7 +38,7 @@
         "ultimoEgreso": "2026-06-04T17:30:00.000Z"
       },
       {
-        "id": 11,
+        "id": 14,
         "patente": "AA 118 KL",
         "marca": "Ford",
         "modelo": "Fiesta",
@@ -48,17 +48,7 @@
         "ultimoEgreso": "2026-06-04T17:30:00.000Z"
       },
       {
-        "id": 11,
-        "patente": "AA 118 KL",
-        "marca": "Ford",
-        "modelo": "Fiesta",
-        "tipoVehiculo": "auto",
-        "enTaller": false,
-        "ordenEnCursoId": null,
-        "ultimoEgreso": "2026-06-04T17:30:00.000Z"
-      },
-      {
-        "id": 11,
+        "id": 15,
         "patente": "AA 118 KL",
         "marca": "Ford",
         "modelo": "Fiesta",
@@ -88,7 +78,7 @@
         "progreso": { "etapaActual": 4, "totalEtapas": 6 }
       },
       {
-        "id": 1084,
+        "id": 1085,
         "fechaIngreso": "2026-11-23T08:10:00.000Z",
         "fechaEgreso": null,
         "vehiculo": {
@@ -106,7 +96,7 @@
         "progreso": { "etapaActual": 4, "totalEtapas": 6 }
       },
       {
-        "id": 1084,
+        "id": 1086,
         "fechaIngreso": "2026-11-23T08:10:00.000Z",
         "fechaEgreso": null,
         "vehiculo": {
@@ -124,7 +114,7 @@
         "progreso": { "etapaActual": 4, "totalEtapas": 6 }
       },
       {
-        "id": 1084,
+        "id": 1087,
         "fechaIngreso": "2026-11-23T08:10:00.000Z",
         "fechaEgreso": null,
         "vehiculo": {
@@ -142,7 +132,7 @@
         "progreso": { "etapaActual": 4, "totalEtapas": 6 }
       },
       {
-        "id": 1084,
+        "id": 1088,
         "fechaIngreso": "2026-11-23T08:10:00.000Z",
         "fechaEgreso": null,
         "vehiculo": {
@@ -175,7 +165,7 @@
         "progreso": null
       },
       {
-        "id": 962,
+        "id": 965,
         "fechaIngreso": "2026-06-02T08:00:00.000Z",
         "fechaEgreso": "2026-06-04T17:30:00.000Z",
         "vehiculo": {
@@ -190,7 +180,7 @@
         "progreso": null
       },
       {
-        "id": 962,
+        "id": 968,
         "fechaIngreso": "2026-06-02T08:00:00.000Z",
         "fechaEgreso": "2026-06-04T17:30:00.000Z",
         "vehiculo": {
@@ -205,7 +195,22 @@
         "progreso": null
       },
       {
-        "id": 962,
+        "id": 967,
+        "fechaIngreso": "2026-06-02T08:00:00.000Z",
+        "fechaEgreso": "2026-06-04T17:30:00.000Z",
+        "vehiculo": {
+          "id": 11,
+          "patente": "ABC 783",
+          "marca": "Ford",
+          "modelo": "Fiesta"
+        },
+        "estadoLabel": "Entregado",
+        "enEspera": false,
+        "servicios": ["Pulido completo"],
+        "progreso": null
+      },
+      {
+        "id": 969,
         "fechaIngreso": "2026-06-02T08:00:00.000Z",
         "fechaEgreso": "2026-06-04T17:30:00.000Z",
         "vehiculo": {
@@ -220,22 +225,7 @@
         "progreso": null
       },
       {
-        "id": 962,
-        "fechaIngreso": "2026-06-02T08:00:00.000Z",
-        "fechaEgreso": "2026-06-04T17:30:00.000Z",
-        "vehiculo": {
-          "id": 11,
-          "patente": "AA 118 KL",
-          "marca": "Ford",
-          "modelo": "Fiesta"
-        },
-        "estadoLabel": "Entregado",
-        "enEspera": false,
-        "servicios": ["Pulido completo"],
-        "progreso": null
-      },
-      {
-        "id": 962,
+        "id": 960,
         "fechaIngreso": "2026-06-02T08:00:00.000Z",
         "fechaEgreso": "2026-06-04T17:30:00.000Z",
         "vehiculo": {
@@ -259,7 +249,7 @@
         "servicios": ["Revisión y presupuesto"]
       },
       {
-        "id": 301,
+        "id": 302,
         "inicioProgramado": "2026-12-02T09:00:00.000Z",
         "estado": "Confirmado",
         "tipoVehiculo": "auto",

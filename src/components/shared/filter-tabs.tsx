@@ -24,7 +24,7 @@ function FilterTabs({
     <div
       role="group"
       aria-label={ariaLabel}
-      className="flex w-screen gap-3 overflow-x-auto pr-12 scrollbar-none"
+      className="flex w-screen scrollbar-none gap-3 overflow-x-auto pr-12"
     >
       {options.map((opt) => {
         const isActive = opt.value === activeFilter;
@@ -35,7 +35,7 @@ function FilterTabs({
             aria-pressed={isActive}
             onClick={() => onFilterChange(opt.value)}
             className={cn(
-              "transition-all group flex shrink-0 items-center gap-3 rounded-md px-4 py-4 text-sm font-semibold",
+              "group flex shrink-0 items-center gap-3 rounded-md px-4 py-4 text-sm font-semibold transition-all",
               isActive
                 ? "bg-card-foreground text-white"
                 : "bg-card text-muted-foreground",

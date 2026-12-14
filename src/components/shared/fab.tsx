@@ -3,7 +3,7 @@ import Link from "next/link";
 import { Button } from "@/components/ui/button";
 
 const FAB_CLASSES =
-  "fixed md:bottom-4 bottom-24 right-4 z-50 rounded-full px-4 py-6 font-semibold bg-primary shadow-md shadow-primary/40 transition-transform hover:bg-primary-strong hover:shadow-primary-strong/40 active:scale-95";
+  "fixed md:bottom-4 bottom-24 right-4 z-50 rounded-full px-4 py-6 font-semibold bg-primary shadow-md shadow-primary/40 transition-transform hover:bg-primary-strong hover:shadow-primary-strong/40 hover:scale-105 active:scale-95";
 
 interface FabProps {
   label: string;
