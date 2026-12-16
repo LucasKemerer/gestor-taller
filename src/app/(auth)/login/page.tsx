@@ -1,6 +1,6 @@
 "use client";
 
-import { redirect } from "next/navigation";
+import { useRouter } from "next/navigation";
 
 import { useState } from "react";
 import { Card } from "@/components/ui/card";
@@ -8,7 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Checkbox } from "@/components/ui/checkbox";
-import { Logo } from "@/components/logo";
+import { Logo } from "@/components/shared/logo";
 import {
   ArrowRight,
   User,
@@ -32,25 +32,27 @@ import {
 } from "@/components/ui/form";
 
 const loginSchema = z.object({
-  user: z.string().min(1, "Tenés que ingresar un usuario"),
+  email: z.string().min(1, "Tenés que ingresar un usuario"),
   pass: z.string().min(1, "Tenés ingresar una contraseña"),
 });
 
 type LoginValues = z.infer<typeof loginSchema>;
 
 export default function LoginPage() {
+  const router = useRouter();
+
   const [showPass, setShowPass] = useState(false);
   const IconShowPass = showPass ? EyeClosed : Eye;
 
   const form = useForm<LoginValues>({
     resolver: zodResolver(loginSchema),
-    defaultValues: { user: "", pass: "" },
+    defaultValues: { email: "", pass: "" },
   });
 
   function onSubmit(values: LoginValues) {
     // TODO: acá va la llamada real al backend
     console.log(values);
-    redirect("/customers");
+    router.push("/clientes");
   }
 
   return (
@@ -74,22 +76,18 @@ export default function LoginPage() {
           <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8">
             <FormField
               control={form.control}
-              name="user"
+              name="email"
               render={({ field }) => (
                 <FormItem>
                   <FormLabel className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-                    Usuario / Legajo
+                    Correo electrónico
                   </FormLabel>
-                  <FormControl>
-                    <div className="relative">
-                      <User className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-tertiary" />
-                      <Input
-                        className="border-slate-400 shadow-sm p-6 pl-10"
-                        placeholder="Ej. MEC-0438"
-                        {...field}
-                      />
-                    </div>
-                  </FormControl>
+                  <div className="relative">
+                    <User className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-tertiary" />
+                    <FormControl>
+                      <Input className="border-slate-400 shadow-sm p-6 pl-10" placeholder="Ej. usuario@gmail.com" {...field} />
+                    </FormControl>
+                  </div>
                   <FormMessage />
                 </FormItem>
               )}
@@ -103,23 +101,26 @@ export default function LoginPage() {
                   <FormLabel className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
                     Contraseña
                   </FormLabel>
-                  <FormControl>
-                    <div className="relative">
-                      <Lock className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-tertiary" />
-                      <Input
-                        className="border-slate-400 shadow-sm p-6 pl-10"
-                        placeholder="Ej. MEC-0438"
-                        {...field}
-                      />
-                      <button
-                        className="absolute right-3 top-1/2 -translate-y-1/2"
-                        onClick={() => setShowPass(!showPass)}
+                  <div className="relative">
+                    <Lock className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-tertiary" />
+                    <FormControl>
+                        <Input
+                          className="border-slate-400 shadow-sm p-6 pl-10 pr-10"
+                          placeholder="Ingresá tu contraseña"
+                          type={showPass ? "text" : "password"}
+                          {...field}
+                        />
+                    </FormControl>
+                    <button
+                      type="button"
+                      aria-label={showPass ? "Ocultar contraseña" : "Mostrar contraseña"}
+                      className="absolute right-3 top-1/2 -translate-y-1/2"
+                      onClick={() => setShowPass(!showPass)}
                       >
-                        {/*variable definida al principio*/}
-                        <IconShowPass className="h-4 w-4 text-slate-600" />
-                      </button>
-                    </div>
-                  </FormControl>
+                      {/* variable definida al principio */}
+                      <IconShowPass className="h-4 w-4 text-slate-600" />
+                    </button>
+                  </div>
                   <FormMessage />
                 </FormItem>
               )}
