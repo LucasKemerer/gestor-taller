@@ -19,3 +19,72 @@ export interface OrdenResumen {
   // Ejemplo del informe 6.7.2: "Pintura" es la etapa 4 de 6.
   progreso: { etapaActual: number; totalEtapas: number } | null;
 }
+
+// Filtros disponibles en el listado de Órdenes
+export type FiltroOrdenes = "todos" | "enTaller" | "cerradas";
+
+// Respuesta de la API para el listado de Órdenes
+export interface ListadoOrdenesResponse {
+  items: OrdenResumen[];
+  conteos: {
+    todos: number;
+    enTaller: number;
+    cerradas: number;
+  };
+}
+export interface OrdenDetalle extends Omit<OrdenResumen, "servicios"> { 
+  cliente: {
+    id: number;
+    nombre: string;
+    apellido: string;
+    telefono: string;
+  };
+
+  turnoId: number;
+
+  servicios: {
+    detalleId: number;
+    servicioId: number;
+    nombre: string;
+    importeMateriales: number;
+    importeManoObra: number;
+  }[];
+
+  repuestos: {
+    detalleId: number;
+    repuestoId: number;
+    nombre: string;
+    unidad: string;
+    cantidad: number;
+    importe: number;
+  }[];
+
+  historial: {
+    id: number;
+    estado: string;
+    esEspera: boolean;
+    etapa?: string;
+    fechaInicio: string;
+    fechaFin: string | null;
+    usuario: string;
+    observacion: string | null;
+  }[];
+
+  permiteEditarImportes: boolean;
+  total: number;
+
+  inspeccion: {
+    kilometraje: number;
+    nivelCombustible: string;
+    danosCarroceria: string | null;
+    danosCristales: string | null;
+    pertenenciasDeclaradas: string | null;
+    urlFotosInspeccion: string[];
+    ruedaAuxilioPresente: boolean;
+    firmaConformidadCliente: boolean;
+    fechaInspeccion: string;
+  } | null;
+
+  linkSeguimiento: string;
+}
+
