@@ -1,0 +1,315 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ==========================================
+// 1. Clientes y vehículos (independientes)
+// ==========================================
+
+model Cliente {
+  id             Int     @id @default(autoincrement())
+  nombre         String  @db.VarChar(255)
+  apellido       String  @db.VarChar(255)
+  telefono       String  @unique @db.VarChar(255)
+  telegramChatId String? @unique @map("telegram_chat_id") @db.VarChar(255)
+  activo         Boolean @default(true)
+
+  turnos  Turno[]
+  ordenes OrdenTrabajo[]
+
+  @@map("Cliente")
+}
+
+model Vehiculo {
+  id           Int     @id @default(autoincrement())
+  patente      String  @unique @db.VarChar(255)
+  marca        String  @db.VarChar(255)
+  modelo       String  @db.VarChar(255)
+  tipoVehiculo String  @map("tipo_vehiculo") @db.VarChar(255)
+  activo       Boolean @default(true)
+
+  ordenes OrdenTrabajo[]
+
+  @@map("Vehiculo")
+}
+
+// ==========================================
+// 2. Catálogos
+// ==========================================
+
+model Servicio {
+  id                 Int     @id @default(autoincrement())
+  nombre             String  @db.VarChar(255)
+  categoria          String  @db.VarChar(255)
+  materialesSugerido Decimal @map("materiales_sugerido") @db.Decimal(12, 2)
+  manoObraSugerido   Decimal @map("mano_obra_sugerido") @db.Decimal(12, 2)
+  activo             Boolean @default(true)
+
+  etapas        EtapaServicio[]
+  detallesTurno DetalleServicioTurno[]
+  detallesOT    DetalleServicioOT[]
+
+  @@map("Servicio")
+}
+
+model TipoEstado {
+  id                    Int     @id @default(autoincrement())
+  nombre                String  @unique @db.VarChar(255)
+  esEspera              Boolean @default(false) @map("es_espera")
+  permiteEditarImportes Boolean @default(false) @map("permite_editar_importes")
+
+  etapas      EtapaServicio[]
+  historiales HistorialEstadoOT[]
+
+  @@map("TipoEstado")
+}
+
+model EtapaServicio {
+  id                Int      @id @default(autoincrement())
+  servicioId        Int      @map("servicio_id")
+  tipoEstadoId      Int      @map("tipo_estado_id")
+  orden             Int
+  duracionSemillaHs Decimal? @map("duracion_semilla_hs") @db.Decimal(8, 2)
+
+  servicio    Servicio            @relation(fields: [servicioId], references: [id])
+  tipoEstado  TipoEstado          @relation(fields: [tipoEstadoId], references: [id])
+  requisitos  RequisitoEtapa[]
+  reservas    ReservaRecurso[]
+  historiales HistorialEstadoOT[]
+
+  @@unique([servicioId, orden])
+  @@map("EtapaServicio")
+}
+
+model RequisitoEtapa {
+  id              Int @id @default(autoincrement())
+  etapaServicioId Int @map("etapa_servicio_id")
+  tipoRecursoId   Int @map("tipo_recurso_id")
+  cantidad        Int
+
+  etapaServicio EtapaServicio @relation(fields: [etapaServicioId], references: [id])
+  tipoRecurso   TipoRecurso   @relation(fields: [tipoRecursoId], references: [id])
+
+  @@unique([etapaServicioId, tipoRecursoId])
+  @@map("RequisitoEtapa")
+}
+
+model Repuesto {
+  id     Int     @id @default(autoincrement())
+  nombre String  @db.VarChar(255)
+  unidad String  @db.VarChar(255)
+  activo Boolean @default(true)
+
+  detallesOT DetalleRepuestoOT[]
+
+  @@map("Repuesto")
+}
+
+// ==========================================
+// 3. Planificación y agenda
+// ==========================================
+
+model TipoRecurso {
+  id        Int     @id @default(autoincrement())
+  nombre    String  @unique @db.VarChar(255)
+  esEspacio Boolean @map("es_espacio")
+
+  recursos   Recurso[]
+  requisitos RequisitoEtapa[]
+
+  @@map("TipoRecurso")
+}
+
+model Recurso {
+  id            Int     @id @default(autoincrement())
+  nombre        String  @db.VarChar(255)
+  tipoRecursoId Int     @map("tipo_recurso_id")
+  activo        Boolean @default(true)
+
+  tipoRecurso TipoRecurso      @relation(fields: [tipoRecursoId], references: [id])
+  reservas    ReservaRecurso[]
+
+  @@map("Recurso")
+}
+
+model HorarioTaller {
+  id        Int      @id @default(autoincrement())
+  // Convención: 0 = domingo, 1 = lunes, ..., 6 = sábado (igual que Date.getDay() y EXTRACT(DOW))
+  diaSemana Int      @map("dia_semana")
+  horaDesde DateTime @map("hora_desde") @db.Time
+  horaHasta DateTime @map("hora_hasta") @db.Time
+
+  @@index([diaSemana])
+  @@map("HorarioTaller")
+}
+
+model DiaNoLaborable {
+  id         Int      @id @default(autoincrement())
+  fechaDesde DateTime @map("fecha_desde") @db.Date
+  fechaHasta DateTime @map("fecha_hasta") @db.Date
+  motivo     String?  @db.Text
+
+  @@map("DiaNoLaborable")
+}
+
+model Turno {
+  id               Int      @id @default(autoincrement())
+  clienteId        Int      @map("cliente_id")
+  origen           String   @db.VarChar(255)
+  estado           String   @db.VarChar(255)
+  tipoVehiculo     String   @map("tipo_vehiculo") @db.VarChar(255)
+  inicioProgramado DateTime @map("inicio_programado") @db.Timestamptz(3)
+
+  cliente          Cliente                @relation(fields: [clienteId], references: [id])
+  detallesServicio DetalleServicioTurno[]
+  reservas         ReservaRecurso[]
+  ordenTrabajo     OrdenTrabajo?
+
+  @@index([estado, inicioProgramado])
+  @@map("Turno")
+}
+
+model DetalleServicioTurno {
+  id         Int @id @default(autoincrement())
+  turnoId    Int @map("turno_id")
+  servicioId Int @map("servicio_id")
+  orden      Int
+
+  turno    Turno    @relation(fields: [turnoId], references: [id])
+  servicio Servicio @relation(fields: [servicioId], references: [id])
+
+  @@unique([turnoId, orden])
+  @@map("DetalleServicioTurno")
+}
+
+model ReservaRecurso {
+  id              Int      @id @default(autoincrement())
+  turnoId         Int      @map("turno_id")
+  recursoId       Int      @map("recurso_id")
+  etapaServicioId Int      @map("etapa_servicio_id")
+  inicio          DateTime @db.Timestamptz(3)
+  fin             DateTime @db.Timestamptz(3)
+
+  turno         Turno         @relation(fields: [turnoId], references: [id])
+  recurso       Recurso       @relation(fields: [recursoId], references: [id])
+  etapaServicio EtapaServicio @relation(fields: [etapaServicioId], references: [id])
+
+  @@index([recursoId, inicio, fin])
+  @@index([turnoId])
+  @@map("ReservaRecurso")
+}
+
+// ==========================================
+// 4. Ejecución e historial
+// ==========================================
+
+model OrdenTrabajo {
+  id               Int       @id @default(autoincrement())
+  clienteId        Int       @map("cliente_id")
+  turnoId          Int       @unique @map("turno_id")
+  vehiculoId       Int       @map("vehiculo_id")
+  tokenSeguimiento String    @unique @map("token_seguimiento") @db.VarChar(255)
+  fechaIngreso     DateTime  @default(now()) @map("fecha_ingreso") @db.Timestamptz(3)
+  fechaEgreso      DateTime? @map("fecha_egreso") @db.Timestamptz(3)
+
+  cliente          Cliente             @relation(fields: [clienteId], references: [id])
+  turno            Turno               @relation(fields: [turnoId], references: [id])
+  vehiculo         Vehiculo            @relation(fields: [vehiculoId], references: [id])
+  detallesServicio DetalleServicioOT[]
+  historialEstados HistorialEstadoOT[]
+  detallesRepuesto DetalleRepuestoOT[]
+  inspeccion       InspeccionIngreso?
+
+  @@index([clienteId])
+  @@index([vehiculoId])
+  @@index([fechaEgreso])
+  @@map("OrdenTrabajo")
+}
+
+model DetalleServicioOT {
+  id                Int     @id @default(autoincrement())
+  ordenTrabajoId    Int     @map("orden_trabajo_id")
+  servicioId        Int     @map("servicio_id")
+  importeMateriales Decimal @map("importe_materiales") @db.Decimal(12, 2)
+  importeManoObra   Decimal @map("importe_mano_obra") @db.Decimal(12, 2)
+
+  ordenTrabajo OrdenTrabajo @relation(fields: [ordenTrabajoId], references: [id])
+  servicio     Servicio     @relation(fields: [servicioId], references: [id])
+
+  @@map("DetalleServicioOT")
+}
+
+model HistorialEstadoOT {
+  id              Int       @id @default(autoincrement())
+  ordenTrabajoId  Int       @map("orden_trabajo_id")
+  tipoEstadoId    Int       @map("tipo_estado_id")
+  etapaServicioId Int?      @map("etapa_servicio_id")
+  usuarioId       Int       @map("usuario_id")
+  fechaInicio     DateTime  @default(now()) @map("fecha_inicio") @db.Timestamptz(3)
+  fechaFin        DateTime? @map("fecha_fin") @db.Timestamptz(3)
+  observacion     String?   @db.Text
+
+  ordenTrabajo  OrdenTrabajo   @relation(fields: [ordenTrabajoId], references: [id])
+  tipoEstado    TipoEstado     @relation(fields: [tipoEstadoId], references: [id])
+  etapaServicio EtapaServicio? @relation(fields: [etapaServicioId], references: [id])
+  usuario       Usuario        @relation(fields: [usuarioId], references: [id])
+
+  @@index([ordenTrabajoId, fechaFin])
+  @@index([etapaServicioId])
+  @@map("HistorialEstadoOT")
+}
+
+model DetalleRepuestoOT {
+  id             Int     @id @default(autoincrement())
+  ordenTrabajoId Int     @map("orden_trabajo_id")
+  repuestoId     Int     @map("repuesto_id")
+  cantidad       Decimal @db.Decimal(10, 2)
+  importe        Decimal @db.Decimal(12, 2)
+
+  ordenTrabajo OrdenTrabajo @relation(fields: [ordenTrabajoId], references: [id])
+  repuesto     Repuesto     @relation(fields: [repuestoId], references: [id])
+
+  @@map("DetalleRepuestoOT")
+}
+
+model InspeccionIngreso {
+  id                      Int      @id @default(autoincrement())
+  ordenTrabajoId          Int      @unique @map("orden_trabajo_id")
+  usuarioId               Int      @map("usuario_id")
+  kilometraje             Int
+  nivelCombustible        String   @map("nivel_combustible") @db.VarChar(255)
+  danosCarroceria         String?  @map("danos_carroceria") @db.Text
+  danosCristales          String?  @map("danos_cristales") @db.Text
+  pertenenciasDeclaradas  String?  @map("pertenencias_declaradas") @db.Text
+  urlFotosInspeccion      String   @map("url_fotos_inspeccion") @db.VarChar(255)
+  ruedaAuxilioPresente    Int      @map("rueda_auxilio_presente")
+  firmaConformidadCliente Boolean  @map("firma_conformidad_cliente")
+  fechaInspeccion         DateTime @default(now()) @map("fecha_inspeccion") @db.Timestamptz(3)
+
+  ordenTrabajo OrdenTrabajo @relation(fields: [ordenTrabajoId], references: [id])
+  usuario      Usuario      @relation(fields: [usuarioId], references: [id])
+
+  @@map("InspeccionIngreso")
+}
+
+// ==========================================
+// 5. Acceso
+// ==========================================
+
+model Usuario {
+  id           Int     @id @default(autoincrement())
+  nombre       String  @db.VarChar(255)
+  email        String  @unique @db.VarChar(255)
+  passwordHash String  @map("password_hash") @db.VarChar(255)
+  activo       Boolean @default(true)
+
+  historiales  HistorialEstadoOT[]
+  inspecciones InspeccionIngreso[]
+
+  @@map("Usuario")
+}
