@@ -4,6 +4,8 @@ import express from "express";
 import { env } from "./config/env";
 import { prisma } from "./config/prisma";
 import { errorHandler } from "./middlewares/error-handler";
+import { requireAuth } from "./middlewares/auth";
+import { clienteRouter } from "./routes/cliente.routes";
 
 export function createApp() {
   const app = express();
@@ -22,7 +24,7 @@ export function createApp() {
     res.json({ ok: true });
   });
 
-  // Acá vamos a montar las rutas de negocio (ej. /clientes)
+  app.use("/clientes", requireAuth, clienteRouter);
 
   app.use((_req, res) => {
     res.status(404).json({

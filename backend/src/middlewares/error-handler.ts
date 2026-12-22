@@ -17,6 +17,7 @@ export function errorHandler(
         codigo: err.codigo,
         mensaje: err.message,
         campos: err.campos,
+        ...(err.detalles !== undefined ? { detalles: err.detalles } : {}),
       },
     });
     return;
