@@ -4,6 +4,7 @@ import type {
   ListadoOrdenesResponse,
   OrdenResumen,
   OrdenDetalle,
+  SeguimientoPublico,
 } from "@/types/orden";
 
 // Datos temporales para probar el listado.
@@ -283,4 +284,36 @@ export async function obtenerOrden(
   }
 
   return orden;
+}
+
+// Obtiene los datos públicos de una orden mediante su token.
+export async function obtenerSeguimiento(
+  token: string,
+): Promise<SeguimientoPublico> {
+  const orden = ordenesDetalleMock.find(
+    (item) => item.linkSeguimiento === `/seguimiento/${token}`,
+  );
+
+  if (!orden) {
+    throw new Error("No se encontró el seguimiento solicitado.");
+  }
+
+  return {
+    id: orden.id,
+    vehiculo: {
+      patente: orden.vehiculo.patente,
+      marca: orden.vehiculo.marca,
+      modelo: orden.vehiculo.modelo,
+    },
+    estadoLabel: orden.estadoLabel,
+    enEspera: orden.enEspera,
+    servicios: orden.servicios.map((servicio) => servicio.nombre),
+    progreso: orden.progreso,
+    historial: orden.historial.map((evento) => ({
+      estado: evento.estado,
+      etapa: evento.etapa,
+      fechaInicio: evento.fechaInicio,
+      fechaFin: evento.fechaFin,
+    })),
+  };
 }

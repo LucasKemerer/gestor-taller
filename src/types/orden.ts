@@ -88,3 +88,25 @@ export interface OrdenDetalle extends Omit<OrdenResumen, "servicios"> {
   linkSeguimiento: string;
 }
 
+// Información permitida para consultar una orden públicamente.
+export interface SeguimientoPublico {
+  id: number;
+  vehiculo: {
+    patente: string;
+    marca: string;
+    modelo: string;
+  };
+  estadoLabel: string;
+  enEspera: boolean;
+  servicios: string[];
+  progreso: {
+    etapaActual: number;
+    totalEtapas: number;
+  } | null;
+  historial: {
+    estado: string;
+    etapa?: string;
+    fechaInicio: string;
+    fechaFin: string | null;
+  }[];
+}
