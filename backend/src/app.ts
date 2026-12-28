@@ -6,6 +6,12 @@ import { prisma } from "./config/prisma";
 import { errorHandler } from "./middlewares/error-handler";
 import { requireAuth } from "./middlewares/auth";
 import { clienteRouter } from "./routes/cliente.routes";
+import { diaNoLaborableRouter } from "./routes/dia-no-laborable.routes";
+import { horarioTallerRouter } from "./routes/horario-taller.routes";
+import { recursoRouter } from "./routes/recurso.routes";
+import { repuestoRouter } from "./routes/repuesto.routes";
+import { tipoEstadoRouter } from "./routes/tipo-estado.routes";
+import { tipoRecursoRouter } from "./routes/tipo-recurso.routes";
 
 export function createApp() {
   const app = express();
@@ -25,6 +31,12 @@ export function createApp() {
   });
 
   app.use("/clientes", requireAuth, clienteRouter);
+  app.use("/tipos-estado", requireAuth, tipoEstadoRouter);
+  app.use("/tipos-recurso", requireAuth, tipoRecursoRouter);
+  app.use("/recursos", requireAuth, recursoRouter);
+  app.use("/horarios-taller", requireAuth, horarioTallerRouter);
+  app.use("/dias-no-laborables", requireAuth, diaNoLaborableRouter);
+  app.use("/repuestos", requireAuth, repuestoRouter);
 
   app.use((_req, res) => {
     res.status(404).json({

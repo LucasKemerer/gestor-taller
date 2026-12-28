@@ -57,3 +57,17 @@ export const ESTADOS_INICIALES = [
   { nombre: "Entregado", esEspera: false, permiteEditarImportes: false },
   { nombre: "Anulada", esEspera: false, permiteEditarImportes: false },
 ] as const;
+
+export const ESTADOS_SISTEMA = [
+  "Presupuestada",
+  "Espera de repuestos",
+  "Listo para retirar",
+  "En taller",
+  "Entregado",
+  "Anulada",
+] as const;
+
+export const SERVICIOS_ESPECIALES = [
+  "Revisión y presupuesto",
+  "Trabajo a medida",
+] as const;
