@@ -1,5 +1,6 @@
 import { PrismaClient } from "@prisma/client";
 import { ESTADOS_INICIALES } from "../src/constants/dominio";
+import { hashPassword } from "../src/lib/password";
 
 const prisma = new PrismaClient();
 
@@ -70,14 +71,16 @@ async function seedServicio(data: {
 }
 
 async function main() {
-  // 1. Usuario provisorio para desarrollo (auth real pendiente)
+  const adminPassword = process.env.SEED_ADMIN_PASSWORD ?? "admin1234";
+  const adminPasswordHash = await hashPassword(adminPassword);
+
   await prisma.usuario.upsert({
     where: { email: "admin@gestortaller.local" },
     update: {},
     create: {
       nombre: "Admin Desarrollo",
       email: "admin@gestortaller.local",
-      passwordHash: "PENDIENTE_AUTH_DEV",
+      passwordHash: adminPasswordHash,
       activo: true,
     },
   });

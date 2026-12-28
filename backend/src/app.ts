@@ -14,6 +14,7 @@ import { tipoEstadoRouter } from "./routes/tipo-estado.routes";
 import { tipoRecursoRouter } from "./routes/tipo-recurso.routes";
 import { servicioRouter } from "./routes/servicio.routes";
 import { usuarioRouter } from "./routes/usuario.routes";
+import { authRouter } from "./routes/auth.routes";
 
 export function createApp() {
   const app = express();
@@ -41,6 +42,7 @@ export function createApp() {
   app.use("/repuestos", requireAuth, repuestoRouter);
   app.use("/servicios", requireAuth, servicioRouter);
   app.use("/usuarios", requireAuth, usuarioRouter);
+  app.use("/auth", authRouter);
 
   app.use((_req, res) => {
     res.status(404).json({
