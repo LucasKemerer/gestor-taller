@@ -12,6 +12,8 @@ import { recursoRouter } from "./routes/recurso.routes";
 import { repuestoRouter } from "./routes/repuesto.routes";
 import { tipoEstadoRouter } from "./routes/tipo-estado.routes";
 import { tipoRecursoRouter } from "./routes/tipo-recurso.routes";
+import { servicioRouter } from "./routes/servicio.routes";
+import { usuarioRouter } from "./routes/usuario.routes";
 
 export function createApp() {
   const app = express();
@@ -37,6 +39,8 @@ export function createApp() {
   app.use("/horarios-taller", requireAuth, horarioTallerRouter);
   app.use("/dias-no-laborables", requireAuth, diaNoLaborableRouter);
   app.use("/repuestos", requireAuth, repuestoRouter);
+  app.use("/servicios", requireAuth, servicioRouter);
+  app.use("/usuarios", requireAuth, usuarioRouter);
 
   app.use((_req, res) => {
     res.status(404).json({
