@@ -7,6 +7,10 @@ const envSchema = z.object({
   PORT: z.coerce.number().int().positive().default(4000),
   DATABASE_URL: z.string().min(1, "DATABASE_URL es obligatoria"),
   CORS_ORIGIN: z.string().min(1, "CORS_ORIGIN es obligatoria"),
+  AUTH_SECRET: z
+    .string()
+    .min(32, "AUTH_SECRET debe tener al menos 32 caracteres"),
+  SESSION_TTL_HOURS: z.coerce.number().int().positive().max(720).default(12),
 });
 
 const parsed = envSchema.safeParse(process.env);
